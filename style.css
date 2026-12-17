@@ -50,7 +50,7 @@ form input{
     justify-content:center;
     align-items: center;
     width:8rem;
-    background-color: rgb(240, 36, 0);
+    background-color: whitesmoke;
     border-radius: 0.5rem;
      border:1px solid grey;
 }

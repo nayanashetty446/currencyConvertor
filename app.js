@@ -5,6 +5,10 @@ const button=document.querySelector("button");
 const fromCurrency=document.querySelector(".from select");
 const toCurrency=document.querySelector(".to select");
 const msg=document.querySelector(".msg");
+window.addEventListener("DOMContentLoaded",()=>{
+  getExchangeRate();
+
+});
 const  dropdowns=document.querySelectorAll(".dropdown select");
 for (let select of dropdowns){
   for(currCode in countryList){
@@ -21,7 +25,7 @@ for (let select of dropdowns){
     select.append(newOption);
   }
 
-select.addEventListener("change",(event)=>{
+ const updateRate=select.addEventListener("change",(event)=>{
   updateFlag(event.target);
 });
 }
@@ -34,10 +38,14 @@ const updateFlag=(element)=>{
   let img =element.parentElement.querySelector("img");
   img.src=newSrc;
 }
-button.addEventListener("click",async(event)=>{
+button.addEventListener("click",(event)=>{
  
  event.preventDefault();
- let amount=document.querySelector(".amount input");
+ getExchangeRate();
+});
+
+const getExchangeRate=async()=>{
+  let amount=document.querySelector(".amount input");
  let amntVal=amount.value;
  if(amntVal===""||amntVal<1){
   amntVal=1;
@@ -50,10 +58,12 @@ button.addEventListener("click",async(event)=>{
   const rate=data[fromCurrency.value.toLowerCase()][toCurrency.value.toLowerCase()];//data.usd.inr
   let finalAmt=amntVal*rate;
   msg.innerText=`${amntVal} ${fromCurrency.value} = ${finalAmt.toFixed(2)} ${toCurrency.value}`;
+
+
+};
+button.addEventListener("click",async(event)=>{
+ 
+ event.preventDefault();
+ getExchangeRate();
 });
-
-
-
-
-
   
